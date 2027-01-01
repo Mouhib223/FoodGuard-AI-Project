@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoodGuard AI · Simulateur de stockage</title>
+<link rel="icon" href="/assets/leaf.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/app.js"></script>
+</head><body>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="/" aria-label="Accueil FoodGuard AI"><img src="/assets/leaf.svg" alt="" width="37" height="37">FoodGuard <b>AI</b></a>
+<nav><button class="nav active" id="sim"><i data-icon="controls"></i>Simulateur</button><button class="nav" id="history"><i data-icon="history"></i>Historique<span id="count" hidden></span></button><button class="nav" id="info"><i data-icon="book"></i>Le modèle</button></nav>
+<div class="health" id="health" role="status">Connexion…</div>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><h1>Simulateur de stockage</h1>
+<p>Testez les conditions de conservation d’un fruit à partir des mesures de vos capteurs.</p></div>
+<div class="examples"><button class="secondary" id="examplesBtn" aria-expanded="false" aria-controls="examples"><i data-icon="flask"></i>Charger un exemple<i data-icon="down"></i></button>
+<div class="menu" id="examples" hidden></div></div></div>
+<div class="workspace">
+<form class="card inputs" id="form" novalidate>
+<div class="row"><h2><i data-icon="controls"></i>Paramètres du lot</h2><button type="button" id="reset" class="textBtn"><i data-icon="undo"></i>Réinitialiser</button></div>
+<fieldset><legend>Type de fruit</legend><div class="fruitGrid" id="fruits"></div></fieldset>
+<div id="sensors" class="sensorGrid"></div>
+<div id="formError" role="alert" hidden></div>
+<button class="primary" id="submit"><i data-icon="pulse"></i><span>Analyser les conditions</span><i data-icon="right"></i></button>
+</form>
+<section class="card result" aria-label="Résultat du modèle" id="result" aria-live="polite">
+<div class="verdict waiting" id="verdict"><div class="orb"></div>
+<div class="topline"><span class="overline">Prédiction du modèle</span><b id="status">KNN</b></div>
+<div class="summary"><div class="bigIcon" id="mainIcon"><i data-icon="pulse"></i></div><div><h2 id="decision">Analyse en cours</h2><p id="advice">Connexion au modèle local…</p></div></div>
+</div>
+<div id="votesArea" class="voteBody" hidden>
+<div class="row"><h2>Votes des voisins</h2><button class="iconButton" id="help" aria-label="Comprendre les votes" title="Comprendre les votes"><i data-icon="info"></i></button></div>
+<div class="voteCells" id="votes"></div>
+<div class="threshold"><i data-icon="target"></i><div><b id="voteText"></b><p>Un seul vote Bad sur trois déclenche une alerte.</p></div></div>
+<div id="warning" hidden></div>
+<button class="detail" id="viewDetails">Comparer les trois voisins <i data-icon="right"></i></button>
+</div>
+<div id="idle" class="idle"><i data-icon="pulse"></i><p>Le détail des votes apparaîtra ici.</p></div>
+</section>
+</div>
+<div class="context" id="context" hidden></div>
+<footer><span><i data-icon="shield"></i>Ces résultats concernent les conditions de stockage, pas la comestibilité du fruit.</span>
+<a href="/docs" target="_blank" rel="noopener"><i data-icon="code"></i>Documentation API <i data-icon="external"></i></a></footer>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="row modalTitle"><h2 id="panelTitle"></h2><button aria-label="Fermer" class="iconButton" id="close"><i data-icon="x"></i></button></div><div id="panelContent"></div></dialog>
+</body></html>
